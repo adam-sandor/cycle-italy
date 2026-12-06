@@ -27,7 +27,7 @@
 
   .hero {
     position: relative;
-    min-height: 92vh;
+    min-height: 80vh;
     display: flex;
     align-items: flex-end;
     color: #fff;
@@ -41,7 +41,7 @@
     background: linear-gradient(180deg, rgba(8,40,28,0.15) 0%, rgba(8,40,28,0.78) 100%);
     z-index: -1;
   }
-  .hero-inner { max-width: 900px; padding: 0 1.5rem 4.5rem; }
+  .hero-inner { max-width: 900px; padding: 0 1.5rem 3.5rem; }
   .hero .kicker {
     text-transform: uppercase;
     letter-spacing: 0.35em;
@@ -51,31 +51,13 @@
     margin-bottom: 1rem;
   }
   .hero h1 {
-    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    font-size: clamp(2.4rem, 6.5vw, 4.2rem);
     line-height: 1.02;
     text-transform: uppercase;
     font-weight: 800;
-    letter-spacing: 0.01em;
     text-shadow: 0 2px 24px rgba(0,0,0,0.35);
   }
-  .hero p.sub {
-    margin-top: 1.1rem;
-    font-size: 1.15rem;
-    max-width: 34em;
-    opacity: 0.95;
-  }
-  .hero .cta {
-    display: inline-block;
-    margin-top: 1.6rem;
-    background: var(--red);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 0.8rem 1.6rem;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
-  .hero .cta:hover { background: #a52a22; color: #fff; }
+  .hero p.sub { margin-top: 1rem; font-size: 1.1rem; max-width: 34em; opacity: 0.95; }
 
   nav {
     position: sticky;
@@ -98,18 +80,17 @@
   }
   nav a:hover { color: var(--red); }
 
-  main { max-width: 1000px; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  main { max-width: 1000px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
   section { margin-bottom: 4.5rem; scroll-margin-top: 70px; }
   h2 {
     font-size: clamp(1.7rem, 4vw, 2.3rem);
     text-transform: uppercase;
     font-weight: 800;
-    letter-spacing: 0.02em;
     margin-bottom: 0.4rem;
   }
   .lede { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.8rem; max-width: 46em; }
 
-  .stats { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
   .stat {
     flex: 1 1 180px;
     background: var(--card);
@@ -121,7 +102,7 @@
   .stat .big { font-size: 1.35rem; font-weight: 800; color: var(--green-dark); }
   .stat .small { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
 
-  .parks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+  .parks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
   .park {
     position: relative;
     border-radius: 14px;
@@ -141,36 +122,32 @@
   .park .label h3 { text-transform: uppercase; font-size: 1.05rem; letter-spacing: 0.06em; }
   .park .label span { font-size: 0.82rem; opacity: 0.9; }
 
-  .route-banner {
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .split img.photo, .photo-placeholder {
+    width: 100%;
     border-radius: 16px;
-    overflow: hidden;
-    position: relative;
-    color: #fff;
-    isolation: isolate;
-    min-height: 320px;
-    display: flex;
-    align-items: flex-end;
     box-shadow: 0 6px 20px rgba(29,37,33,0.15);
+    display: block;
   }
-  .route-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .route-banner::after {
-    content: "";
-    position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(8,40,28,0.05) 30%, rgba(8,40,28,0.85) 100%);
+  .photo-placeholder {
+    aspect-ratio: 4/3;
+    border: 2px dashed #cfc7b2;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    background: #fffdf7;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 1rem;
   }
-  .route-banner .inner { padding: 1.8rem; }
-  .route-banner h3 { font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.03em; }
-  .route-banner p { margin: 0.5rem 0 1rem; max-width: 40em; opacity: 0.95; }
-  .route-banner .cta {
-    display: inline-block;
-    background: #fff;
-    color: var(--green-dark);
-    font-weight: 700;
-    text-decoration: none;
-    padding: 0.65rem 1.3rem;
-    border-radius: 999px;
-  }
-  .route-banner .cta:hover { background: var(--red); color: #fff; }
 
   .steps { display: grid; gap: 1rem; }
   .step {
@@ -193,7 +170,7 @@
     display: flex; align-items: center; justify-content: center;
   }
   .step h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
-  .step ul { margin-left: 1.25rem; color: var(--ink); }
+  .step ul { margin-left: 1.25rem; }
   .step li { margin-bottom: 0.3rem; }
   .tag {
     display: inline-block;
@@ -205,6 +182,18 @@
     font-weight: 700;
     margin-right: 0.4rem;
   }
+  .btn {
+    display: inline-block;
+    margin-top: 0.9rem;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .btn:hover { background: #a52a22; color: #fff; }
 
   .checklist { background: var(--card); border: 1px solid #e7e0cf; border-radius: 14px; padding: 1.5rem 1.6rem; box-shadow: 0 2px 8px rgba(29,37,33,0.05); }
   .checklist li { margin: 0.45rem 0 0.45rem 1.4rem; }
@@ -225,36 +214,29 @@
   <div class="hero-inner">
     <div class="kicker">Cycling trip · Calabria, Italy</div>
     <h1>545 km of authentic wonder</h1>
-    <p class="sub">Our ride on the <strong>Ciclovia Parchi Calabria</strong>, starting in Laino Borgo — departing end of April.</p>
-    <a class="cta" href="#getting-there">See how we get there ↓</a>
+    <p class="sub">Our ride on the <strong>Ciclovia Parchi Calabria</strong>, from Laino Borgo to Reggio Calabria — departing end of April.</p>
   </div>
 </header>
 
 <nav>
-  <a href="#plan">The Plan</a>
-  <a href="#parks">Four Parks</a>
+  <a href="#overview">Overview</a>
+  <a href="#arrival">Arrival</a>
   <a href="#route">The Route</a>
-  <a href="#getting-there">Getting There</a>
   <a href="#getting-back">Getting Back</a>
-  <a href="#practical">To-Do</a>
+  <a href="#todo">To-Do</a>
 </nav>
 
 <main>
 
-<section id="plan">
-  <h2>The Plan</h2>
+<section id="overview">
+  <h2>Overview</h2>
   <p class="lede">A bike trip through the wild heart of Calabria — across four natural parks, from the Pollino mountains down to Reggio Calabria.</p>
   <div class="stats">
     <div class="stat"><div class="big">End of April</div><div class="small">departure window</div></div>
-    <div class="stat"><div class="big">Laino Borgo</div><div class="small">starting point, Pollino</div></div>
-    <div class="stat"><div class="big">AMS / VIE → NAP</div><div class="small">direct flights, ~1h40–2h40</div></div>
-    <div class="stat"><div class="big">545 km</div><div class="small">full Ciclovia, 4 parks</div></div>
+    <div class="stat"><div class="big">Laino Borgo</div><div class="small">start, Pollino</div></div>
+    <div class="stat"><div class="big">Reggio Calabria</div><div class="small">finish, Aspromonte</div></div>
+    <div class="stat"><div class="big">AMS / VIE → NAP</div><div class="small">direct flights in, ~1h40–2h40</div></div>
   </div>
-</section>
-
-<section id="parks">
-  <h2>Four Parks</h2>
-  <p class="lede">The Ciclovia crosses the Aspromonte, Sila, Pollino and Serre — Italy's wildest protected landscapes.</p>
   <div class="parks">
     <div class="park"><img src="assets/pollino.jpg" alt="Monte Pollino and Serra Dolcedorme at sunset"><div class="label"><h3>Pollino</h3><span>National Park · our start</span></div></div>
     <div class="park"><img src="assets/sila.jpg" alt="Lago Cecita in Sila National Park"><div class="label"><h3>Sila</h3><span>National Park · high point 1,565 m</span></div></div>
@@ -263,64 +245,73 @@
   </div>
 </section>
 
-<section id="route">
-  <h2>The Route</h2>
-  <p class="lede">The unexpected mountain — our full stage plan is on Komoot.</p>
-  <div class="route-banner">
-    <img src="assets/ride.jpg" alt="The four parks of the Ciclovia Parchi Calabria">
-    <div class="inner">
-      <h3>The unexpected mountain — Ciclovia Parchi Calabria</h3>
-      <p>Fully asphalted, 545 km from Laino Borgo in the Pollino down to Reggio Calabria, linking the four Calabrian parks.</p>
-      <a class="cta" href="https://www.komoot.com/collection/1981054/the-unexpected-mountain-ciclovia-parchi-calabria" target="_blank" rel="noopener">View the route on Komoot →</a>
+<section id="arrival">
+  <h2>Arrival &amp; Getting to the Route</h2>
+  <p class="lede">Fly into Naples, ride to the station, take the train down the coast, and roll into Laino Borgo.</p>
+  <div class="split">
+    <div class="photo-placeholder">Photo of our arrival — coming soon</div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>✈️ Flight → NAP</h3>
+          <ul>
+            <li><span class="tag">From Amsterdam</span> AMS → Naples (NAP), direct, ~2h40 — KLM, easyJet or Transavia, all daily in late April</li>
+            <li><span class="tag">From Vienna</span> VIE → Naples (NAP), direct, ~1h40 — Austrian Airlines or Ryanair, ~16–20 departures per week</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>🚲 NAP airport → Napoli Centrale</h3>
+          <ul>
+            <li>Ride ~7 km, ~25–30 min by bike (flat city ride; Alibus shuttle ~20 min as backup)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>🚆 Train — Napoli Centrale → Sapri</h3>
+          <ul>
+            <li>Last coastal station before Calabria, ~50 km from Laino Borgo</li>
+            <li>Intercity ~1h50 or regional ~2h15 — both take bikes with a <strong>€3.50 supplement</strong></li>
+            <li>On the Intercity, reserve the bike slot when booking; on regional trains pick one marked with the bike symbol</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>🚲 Last leg — Sapri → Laino Borgo (~50 km)</h3>
+          <ul>
+            <li><span class="tag">Option A</span> Ride it — a ~900 m warm-up climb into Calabria</li>
+            <li><span class="tag">Option B</span> Taxi, ~50 min, roughly €80–100</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="getting-there">
-  <h2>Getting to Laino Borgo</h2>
-  <p class="lede">Plan: <strong>AMS or VIE → Laino Borgo via Naples + train</strong>, with direct flights from both Amsterdam and Vienna.</p>
-  <div class="steps">
-    <div class="step">
-      <div class="num">1</div>
-      <div>
-        <h3>✈️ Flight → NAP</h3>
-        <ul>
-          <li><span class="tag">From Amsterdam</span> AMS → Naples (NAP), direct, ~2h40 — KLM, easyJet or Transavia, all daily in late April</li>
-          <li><span class="tag">From Vienna</span> VIE → Naples (NAP), direct, ~1h40 — Austrian Airlines or Ryanair, ~16–20 departures per week, also in late April</li>
-          <li>From the airport: <strong>ride to Napoli Centrale</strong> — ~7 km, ~25–30 min by bike (flat city ride; Alibus shuttle ~20 min as backup)</li>
-        </ul>
-      </div>
+<section id="route">
+  <h2>The Route</h2>
+  <div class="split">
+    <div>
+      <p class="lede" style="margin-bottom:0;">The <strong>Ciclovia Parchi Calabria</strong> — fully asphalted, 545 km from Laino Borgo in the Pollino down to Reggio Calabria, linking the four Calabrian parks. The unexpected mountain.</p>
+      <a class="btn" href="https://www.komoot.com/collection/1981054/the-unexpected-mountain-ciclovia-parchi-calabria" target="_blank" rel="noopener">View the full route on Komoot →</a>
     </div>
-    <div class="step">
-      <div class="num">2</div>
-      <div>
-        <h3>🚆 Train — Napoli Centrale → Sapri</h3>
-        <ul>
-          <li>Last coastal station before Calabria, ~50 km from Laino Borgo</li>
-          <li>Intercity ~1h50 or regional ~2h15 — both take bikes with a <strong>€3.50 supplement</strong></li>
-          <li>On the Intercity, reserve the bike slot when booking; on regional trains pick one marked with the bike symbol</li>
-        </ul>
-      </div>
-    </div>
-    <div class="step">
-      <div class="num">3</div>
-      <div>
-        <h3>🚲 Last leg — Sapri → Laino Borgo (~50 km)</h3>
-        <ul>
-          <li><span class="tag">Option A</span> Ride it — a ~900 m warm-up climb into Calabria</li>
-          <li><span class="tag">Option B</span> Taxi, ~50 min, roughly €80–100</li>
-        </ul>
-      </div>
-    </div>
+    <img class="photo" src="assets/route-map.png" alt="Map of the Ciclovia Parchi Calabria route with numbered stages">
   </div>
 </section>
 
 <section id="getting-back">
-  <h2>Getting Back to Naples</h2>
-  <p class="lede">The route ends in <strong>Reggio Calabria</strong> — from there it's a direct train back to Napoli Centrale, then a short ride to the airport for the flight home.</p>
+  <h2>Getting Back to the Airport</h2>
+  <p class="lede">From Reggio Calabria it's a direct train back to Napoli Centrale, then a short ride to the airport for the flight home.</p>
   <div class="steps">
     <div class="step">
-      <div class="num">4</div>
+      <div class="num">5</div>
       <div>
         <h3>🚆 Train — Reggio Calabria Centrale → Napoli Centrale</h3>
         <ul>
@@ -336,16 +327,16 @@
         <h3>🚲 Bikes on the return train</h3>
         <ul>
           <li><span class="tag">Intercity / regional</span> Assembled bike OK with <strong>€3.50 supplement</strong> — bike space must be reserved when booking (carriage 3, 6 spaces)</li>
-          <li><span class="tag">Frecciarossa / Frecciargento</span> Assembled bikes <strong>not allowed</strong> — only folding bikes in a bag (max 120×80×45 cm, free as luggage). To ride the fast trains, pack the bikes in bike bags</li>
+          <li><span class="tag">Frecciarossa / Frecciargento</span> Assembled bikes <strong>not allowed</strong> — pack them in bike bags (folding bikes in a bag, max 120×80×45 cm, travel free as luggage)</li>
         </ul>
       </div>
     </div>
     <div class="step">
-      <div class="num">5</div>
+      <div class="num">6</div>
       <div>
-        <h3>✈️ Napoli Centrale → airport</h3>
+        <h3>✈️ Napoli Centrale → NAP → home</h3>
         <ul>
-          <li>Ride the ~7 km back to NAP (~25–30 min), or Alibus shuttle (~20 min)</li>
+          <li>Ride the ~7 km back to the airport (~25–30 min), or Alibus shuttle (~20 min)</li>
           <li>Return flight NAP → AMS (~2h40) or NAP → VIE (~1h40), both with direct daily flights</li>
         </ul>
       </div>
@@ -353,7 +344,7 @@
   </div>
 </section>
 
-<section id="practical">
+<section id="todo">
   <h2>To-Do Together</h2>
   <p class="lede">Open items to settle as a group before booking.</p>
   <ul class="checklist">
@@ -369,7 +360,7 @@
 
 <footer>
   <p>Made for the group · Route on <a href="https://www.komoot.com/collection/1981054/the-unexpected-mountain-ciclovia-parchi-calabria" target="_blank" rel="noopener">Komoot</a> · Inspired by <a href="https://www.cicloviaparchicalabria.it" target="_blank" rel="noopener">cicloviaparchicalabria.it</a></p>
-  <p>Photos: Komoot collection cover; Wikimedia Commons (CC BY-SA): Pollino sunset, Lago Cecita (Sila), Foresta Serre calabresi; parks.it (Aspromonte); Visit Mediterraneo.</p>
+  <p>Photos: route map (Komoot screenshot); Komoot collection cover; Wikimedia Commons (CC BY-SA): Pollino sunset, Lago Cecita (Sila), Foresta Serre calabresi; parks.it (Aspromonte).</p>
 </footer>
 
 </body>
